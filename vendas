@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Chamada Recebida</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+body {
+  background: #000;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phone {
+  width: 360px;
+  height: 640px;
+  background: linear-gradient(#0a1a2f, #000);
+  border-radius: 30px;
+  padding: 40px 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.caller-info {
+  text-align: center;
+}
+
+.avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 4px solid #00ffcc;
+  object-fit: cover;
+  box-shadow: 0 0 20px #00ffcc;
+}
+
+h2 {
+  margin-top: 20px;
+  letter-spacing: 2px;
+}
+
+#status {
+  margin-top: 10px;
+  color: #ccc;
+}
+
+#timer {
+  margin-top: 8px;
+  font-size: 18px;
+  color: #00ffcc;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40px;
+}
+
+button {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.accept {
+  background: #00c853;
+  color: white;
+}
+
+.reject {
+  background: #d50000;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Áudio embutido -->
+<audio id="ringtone" loop>
+  <source src="ringtone.mp3" type="audio/mpeg">
+</audio>
+
+<div class="phone" onclick="startRingtone()">
+  <div class="caller-info">
+    <img src="caller.png" class="avatar">
+    <h2>VZERO</h2>
+    <p id="status">Chamada recebida</p>
+    <p id="timer">00:00</p>
+  </div>
+
+  <div class="actions">
+    <button class="reject" onclick="rejectCall(event)">❌</button>
+    <button class="accept" onclick="acceptCall(event)">📞</button>
+  </div>
+</div>
+
+<script>
+const ringtone = document.getElementById("ringtone");
+const statusText = document.getElementById("status");
+const timerText = document.getElementById("timer");
+
+let seconds = 0;
+let timerInterval = null;
+let ringtoneStarted = false;
+
+function startRingtone() {
+  if (!ringtoneStarted) {
+    ringtone.play();
+    ringtoneStarted = true;
+  }
+}
+
+function acceptCall(event) {
+  event.stopPropagation();
+  ringtone.pause();
+  statusText.innerText = "Em chamada";
+  startTimer();
+}
+
+function rejectCall(event) {
+  event.stopPropagation();
+  ringtone.pause();
+  statusText.innerText = "Chamada encerrada";
+  stopTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    seconds++;
+    let min = String(Math.floor(seconds / 60)).padStart(2, "0");
+    let sec = String(seconds % 60).padStart(2, "0");
+    timerText.innerText = `${min}:${sec}`;
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+}
+</script>
+
+</body>
+</html>
